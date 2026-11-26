@@ -9,7 +9,7 @@ The site explains Basilpot's services, shows client work, links to Basilpot prod
 - Service pages for business, travel, ecommerce, migration, maintenance, media, and marketing work
 - Client portfolio covering travel, wellness, healthcare, adventure, and nonprofit projects
 - Contact enquiry form that prepares an email in the visitor's mail app
-- Product links for Launch Bunch, TravelFast, Ash & Moss, Reviewpot, Fullbleed, and LINKS
+- Product links for Launch Bunch, TravelFast, Reviewpot, Fullbleed, and LINKS
 - Static SEO assets: canonical metadata, Open Graph cards, JSON-LD, `robots.txt`, and `sitemap.xml`
 
 ## Stack
@@ -56,7 +56,7 @@ The production build writes static files to `dist`.
 | `/`                    | Studio overview and product links                                         |
 | `/services`            | Website design, development, migration, maintenance, media, and marketing |
 | `/travel`              | Travel website system and project pricing ranges                          |
-| `/ecommerce`           | Custom ecommerce website development and Ash & Moss                       |
+| `/ecommerce`           | Custom ecommerce website development                                      |
 | `/clients`             | Client portfolio                                                          |
 | `/media-and-marketing` | Selected brand work                                                       |
 | `/about`               | Team and studio information                                               |

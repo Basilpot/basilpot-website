@@ -1,4 +1,4 @@
-/* Homepage. One ink (Nepal crimson) on pale paper. Scoped under .np. */
+/* Homepage. Black text on pale paper; illustrations and accents in Nepal crimson. Scoped under .np. */
 
 html:has(.np),
 html:has(.np) body {
@@ -10,8 +10,10 @@ html:has(.np) body {
   --brand: #dc143c; /* Nepal flag crimson */
   --brand-deep: #b0102f;
   --on-brand: #f7f3ec;
-  --tint: rgb(220 20 60 / 0.07);
-  --line: rgb(220 20 60 / 0.22);
+  --text: #141313;
+  --surface: var(--bg); /* large blocks: no fills */
+  --tint: rgb(20 19 19 / 0.06);
+  --line: rgb(20 19 19 / 0.16);
 
   --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --cond: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
@@ -29,7 +31,7 @@ html:has(.np) body {
   position: relative;
   min-height: 100svh;
   background: var(--bg);
-  color: var(--brand);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.4;
@@ -66,6 +68,11 @@ html:has(.np) body {
 }
 
 /* ---------- type ---------- */
+
+.np-eyebrow,
+.np-mega sup {
+  color: var(--brand);
+}
 
 .np-mega {
   margin: 0;
@@ -144,7 +151,7 @@ html:has(.np) body {
 }
 
 .np-btn:hover {
-  background: rgb(220 20 60 / 0.14);
+  background: rgb(20 19 19 / 0.11);
 }
 
 .np-btn-solid {
@@ -157,21 +164,20 @@ html:has(.np) body {
 }
 
 .np-btn-paper {
-  background: var(--on-brand);
-  color: var(--brand) !important;
+  background: var(--brand);
+  color: var(--on-brand) !important;
 }
 
 .np-btn-paper:hover {
-  background: #fff;
+  background: var(--brand-deep);
 }
 
 .np-btn-line {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgb(247 243 236 / 0.5);
+  background: var(--tint);
 }
 
 .np-btn-line:hover {
-  background: rgb(247 243 236 / 0.1);
+  background: rgb(20 19 19 / 0.11);
 }
 
 /* ---------- header ---------- */
@@ -209,6 +215,7 @@ html:has(.np) body {
   gap: 0.2rem;
   padding: 0.35rem 0.4rem 0.3rem;
   border: 1.5px solid var(--brand);
+  color: var(--brand) !important;
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -225,7 +232,7 @@ html:has(.np) body {
 
 .np-logo:hover {
   background: var(--brand);
-  color: var(--on-brand);
+  color: var(--on-brand) !important;
 }
 
 /* ---------- hero ---------- */
@@ -257,13 +264,13 @@ html:has(.np) body {
 /* ---------- ink panels ---------- */
 
 .np-panel {
-  --ink: var(--on-brand);
-  --paper: var(--brand);
-  --sindoor: var(--on-brand);
+  --ink: var(--brand);
+  --paper: var(--surface);
+  --sindoor: var(--brand);
 
   margin-inline: var(--edge);
-  background: var(--brand);
-  color: var(--on-brand);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .np-scan {
@@ -277,10 +284,10 @@ html:has(.np) body {
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 2px,
-    var(--brand) 2px 3px
+    var(--paper) 2px 3px
   );
   content: "";
-  opacity: 0.55;
+  opacity: 0.2;
   pointer-events: none;
 }
 
@@ -357,8 +364,8 @@ html:has(.np) body {
 }
 
 .np-plate-weave {
-  background: var(--on-brand);
-  opacity: 0.16;
+  background: var(--text);
+  opacity: 0.07;
   mask: url("/art/dhaka.svg") 0 0 / 30px 30px repeat;
   -webkit-mask: url("/art/dhaka.svg") 0 0 / 30px 30px repeat;
 }
@@ -411,15 +418,16 @@ html:has(.np) body {
   place-items: center;
   margin-top: clamp(3.5rem, 6vw, 5rem);
   padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--brand);
+  background: var(--surface);
+  border: 1px solid var(--line);
   overflow: hidden;
 }
 
 .np-showcase-weave {
   position: absolute;
   inset: 0;
-  background: var(--on-brand);
-  opacity: 0.18;
+  background: var(--text);
+  opacity: 0.07;
   mask: url("/art/dhaka.svg") 0 0 / 54px 54px repeat;
   -webkit-mask: url("/art/dhaka.svg") 0 0 / 54px 54px repeat;
 }
@@ -431,8 +439,8 @@ html:has(.np) body {
   border-radius: 10px;
   background: #fff;
   box-shadow:
-    0 30px 60px -20px rgb(60 0 8 / 0.55),
-    0 0 0 1px rgb(255 255 255 / 0.4);
+    0 30px 60px -20px rgb(20 19 19 / 0.25),
+    0 0 0 1px var(--line);
 }
 
 .np-window-bar {
@@ -462,7 +470,7 @@ html:has(.np) body {
 .np-window-body {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: var(--brand);
+  background: var(--surface);
 }
 
 .np-window-body img {
@@ -472,8 +480,6 @@ html:has(.np) body {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  filter: grayscale(1) contrast(1.15);
-  mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 0.7s ease;
 }
@@ -509,23 +515,24 @@ html:has(.np) body {
   margin: 0.8rem 0 0.9rem !important;
 }
 
-/* duotone screenshot: crimson field, screen-blended capture */
+/* screenshot set on a woven mat */
 .np-duo {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   padding: 9% 9% 0;
+  border: 1px solid var(--line);
   overflow: hidden;
-  background: var(--brand);
+  background: var(--surface);
 }
 
 .np-duo::before {
   position: absolute;
   inset: 0;
-  background: var(--on-brand);
+  background: var(--text);
   content: "";
-  opacity: 0.16;
+  opacity: 0.07;
   mask: url("/art/dhaka.svg") 0 0 / 28px 28px repeat;
   -webkit-mask: url("/art/dhaka.svg") 0 0 / 28px 28px repeat;
 }
@@ -537,8 +544,6 @@ html:has(.np) body {
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  filter: grayscale(1) contrast(1.2);
-  mix-blend-mode: screen;
   transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -616,13 +621,13 @@ html:has(.np) body {
 .np-rail-more a {
   justify-content: flex-end;
   padding: 1.5rem;
-  background: var(--brand);
-  color: var(--on-brand);
-  transition: background 0.2s ease;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: color 0.2s ease;
 }
 
 .np-rail-more a:hover {
-  background: var(--brand-deep);
+  color: var(--brand) !important;
 }
 
 .np-rail-more .np-mega {
@@ -678,15 +683,15 @@ html:has(.np) body {
   font-size: clamp(3.5rem, 6vw, 6rem);
 }
 
-/* small crimson badges carrying the engravings */
+/* small stamp badges carrying the engravings */
 .np-badges {
   display: flex;
   gap: 1rem;
 }
 
 .np-badge-tile {
-  --ink: var(--on-brand);
-  --paper: var(--brand);
+  --ink: var(--brand);
+  --paper: var(--surface);
 
   position: relative;
   display: grid;
@@ -694,8 +699,9 @@ html:has(.np) body {
   height: clamp(6rem, 8vw, 7.5rem);
   grid-template: 100% / 100%;
   padding: 0.7rem;
+  border: 1px solid var(--line);
   overflow: hidden;
-  background: var(--brand);
+  background: var(--surface);
   transition: rotate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -703,7 +709,7 @@ html:has(.np) body {
 .np-badge-tile::before {
   position: absolute;
   inset: 4px;
-  border: 1px solid rgb(247 243 236 / 0.55);
+  border: 1px solid var(--line);
   content: "";
   pointer-events: none;
 }
@@ -816,7 +822,7 @@ html:has(.np) body {
 
 .sv-index {
   margin-inline: var(--edge);
-  border-block: 1px solid var(--brand);
+  border-block: 1px solid var(--text);
 }
 
 .sv-index ol {
@@ -927,12 +933,13 @@ html:has(.np) body {
 }
 
 .sv-plate .np-plate-stage {
-  --ink: var(--on-brand);
-  --paper: var(--brand);
+  --ink: var(--brand);
+  --paper: var(--surface);
 
   height: clamp(18rem, 27vw, 25rem);
   padding-block: 1.5rem;
-  background: var(--brand);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .sv-plate figcaption {
@@ -985,7 +992,7 @@ html:has(.np) body {
 .sv-clocks {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgb(247 243 236 / 0.35);
+  border-top: 1px solid var(--line);
 }
 
 .sv-clocks li {
@@ -997,7 +1004,7 @@ html:has(.np) body {
 
 .sv-clocks li + li {
   padding-left: 1rem;
-  border-left: 1px solid rgb(247 243 236 / 0.35);
+  border-left: 1px solid var(--line);
 }
 
 .sv-clocks .np-mega {
@@ -1216,7 +1223,7 @@ html:has(.np) body {
 }
 
 .np-doc thead th {
-  border-bottom-color: var(--brand);
+  border-bottom-color: var(--text);
   font-family: var(--cond);
   font-weight: 500;
   text-transform: uppercase;
@@ -1226,7 +1233,7 @@ html:has(.np) body {
   font-weight: 500;
 }
 
-/* brand logos: crimson duotone tiles */
+/* brand logos */
 .np-doc .document-index {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1239,21 +1246,14 @@ html:has(.np) body {
   aspect-ratio: 5 / 3;
   place-items: center;
   padding: 1rem;
-  background: var(--brand);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .np-doc .brand-mark {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* every logo as a cream silhouette, so dark and light marks both read */
-  filter: brightness(0) invert(0.96) sepia(0.15);
-}
-
-/* logos with a solid white box: invert so the box drops into the crimson */
-.np-doc .brand-mark.is-boxed {
-  filter: grayscale(1) invert(1) brightness(1.5) contrast(2.2);
-  mix-blend-mode: screen;
 }
 
 /* contact form */
@@ -1282,13 +1282,13 @@ html:has(.np) body {
   border: 1px solid var(--line);
   border-radius: 0;
   background: #fff;
-  color: var(--brand);
+  color: var(--text);
   font: inherit;
   font-size: 1rem;
 }
 
 .np-doc :is(input, select, textarea)::placeholder {
-  color: rgb(220 20 60 / 0.45);
+  color: rgb(20 19 19 / 0.45);
 }
 
 .np-doc :is(input, select, textarea):focus {
@@ -1318,7 +1318,7 @@ html:has(.np) body {
 
 /* clients list */
 .np-doc-clients {
-  border-top: 1px solid var(--brand);
+  border-top: 1px solid var(--text);
 }
 
 .np-doc-clients li {

@@ -12,11 +12,6 @@ export const products = [
     url: "https://travelfast.app/",
   },
   {
-    name: "Ash & Moss",
-    description: "Our ecommerce system for building custom online stores.",
-    url: "https://ashandmoss.com/",
-  },
-  {
     name: "Reviewpot",
     description:
       "A tool that helps customers draft an editable review from a QR-code scan.",

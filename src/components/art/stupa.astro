@@ -14,12 +14,6 @@ const H = 620
 const cx = W / 2
 const ground = 600
 
-let seed = 23
-const rand = () => {
-  seed = (seed * 16807) % 2147483647
-  return (seed - 1) / 2147483646
-}
-
 // Terraces
 const terraces = [
   { w: 980, h: 20 },
@@ -80,21 +74,6 @@ const strings = [-1, 1].flatMap((side) =>
   })
 )
 
-// Himalayan ridge on the horizon
-const ridge = (() => {
-  const pts: string[] = []
-  let x = 0
-  let y = 330
-  pts.push(`M 0 ${y}`)
-  while (x < W) {
-    x += 18 + rand() * 40
-    const peak = Math.abs(x - 300) < 140 || Math.abs(x - 1110) < 160
-    y = peak ? 230 + rand() * 70 : 300 + rand() * 50
-    pts.push(`L ${x.toFixed(1)} ${y.toFixed(1)}`)
-  }
-  return pts.join(" ")
-})()
-
 // Prayer wheels / niches around the dome base
 const niches = Array.from({ length: 21 }, (_, i) => {
   const t = (i + 0.5) / 21
@@ -129,8 +108,6 @@ const eyes = [-1, 1].map((s) => ({ x: cx + s * 30, y: hTop + 44 }))
   </defs>
 
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d={ridge} class="ink faint" stroke-width="1.2"></path>
-
     {
       strings.map((s) => (
         <g>
