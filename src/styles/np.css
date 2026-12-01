@@ -961,57 +961,6 @@ html:has(.np) body {
   height: 100%;
 }
 
-.sv-remote {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6rem) clamp(3.5rem, 7vw, 6.5rem)
-    calc(var(--col) - var(--edge));
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-.sv-remote-art {
-  margin: calc(clamp(3.5rem, 7vw, 6.5rem) * -1 + 1.5rem) calc(clamp(1.5rem, 6vw, 6rem) * -1) 0
-    calc((var(--col) - var(--edge)) * -1);
-}
-
-.sv-remote-head {
-  display: flex;
-  max-width: 44rem;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.sv-remote-head .np-mega {
-  font-size: clamp(3.5rem, 7.4vw, 8rem);
-}
-
-.sv-remote-head .np-small {
-  max-width: 30rem;
-}
-
-.sv-clocks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-}
-
-.sv-clocks li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.1rem 1rem 0 0;
-}
-
-.sv-clocks li + li {
-  padding-left: 1rem;
-  border-left: 1px solid var(--line);
-}
-
-.sv-clocks .np-mega {
-  font-size: clamp(3rem, 6vw, 6.5rem);
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 1024px) {
   .sv-index ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1039,15 +988,6 @@ html:has(.np) body {
     padding-inline: calc(var(--col) - var(--edge));
   }
 
-  .sv-clocks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 1.5rem;
-  }
-
-  .sv-clocks li:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
 @media (max-width: 680px) {

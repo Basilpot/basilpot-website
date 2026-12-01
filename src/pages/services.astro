@@ -3,7 +3,6 @@ import Himalaya from "../components/art/himalaya.astro"
 import Pagoda from "../components/art/pagoda.astro"
 import PeacockWindow from "../components/art/peacock-window.astro"
 import Pottery from "../components/art/pottery.astro"
-import Stupa from "../components/art/stupa.astro"
 import SingingBowl from "../components/art/singing-bowl.astro"
 import TulsiMath from "../components/art/tulsi-math.astro"
 import ClosePanel from "../components/np/close-panel.astro"
@@ -81,19 +80,12 @@ const services = [
   },
 ] as const
 
-const cities = [
-  ["Kathmandu", "Asia/Kathmandu"],
-  ["London", "Europe/London"],
-  ["New York", "America/New_York"],
-  ["São Paulo", "America/Sao_Paulo"],
-] as const
-
 const pad = (n: number) => String(n).padStart(2, "0")
 ---
 
 <Np
   title="Design & Development Services | Basilpot"
-  description="Custom design and development for businesses, travel companies and ecommerce brands across time zones, plus migration, maintenance and marketing."
+  description="Custom design and development for businesses, travel companies and ecommerce brands, plus migration, maintenance and marketing."
   serviceType="Design and development"
 >
   <section class="np-hero sv-hero" aria-labelledby="sv-title">
@@ -102,7 +94,7 @@ const pad = (n: number) => String(n).padStart(2, "0")
     <div class="np-hero-text">
       <p>
         We design, build and support websites and web systems for businesses,
-        travel companies and ecommerce brands around the world.
+        travel companies and ecommerce brands.
       </p>
     </div>
     <div class="np-btns">
@@ -175,50 +167,5 @@ const pad = (n: number) => String(n).padStart(2, "0")
     }
   </div>
 
-  <section class="np-panel sv-remote" aria-labelledby="remote-title">
-    <div class="np-scan sv-remote-art">
-      <Stupa />
-    </div>
-    <div class="sv-remote-head">
-      <p class="np-label">Remote teams, international reach</p>
-      <h2 id="remote-title" class="np-mega np-mega-left">
-        One studio, many time zones
-      </h2>
-      <p class="np-small">
-        We work across time zones with businesses and brands
-        anywhere. Project communication stays direct, with written plans and
-        clear handoffs.
-      </p>
-    </div>
-    <ul class="sv-clocks">
-      {
-        cities.map(([city, tz]) => (
-          <li>
-            <span class="np-label">{city}</span>
-            <time class="np-mega" data-tz={tz}>
-              --:--
-            </time>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
   <ClosePanel />
-
-  <script>
-    const clocks = document.querySelectorAll<HTMLTimeElement>("[data-tz]")
-    const tick = () => {
-      const now = new Date()
-      clocks.forEach((el) => {
-        el.textContent = new Intl.DateTimeFormat("en-GB", {
-          timeZone: el.dataset.tz,
-          hour: "2-digit",
-          minute: "2-digit",
-        }).format(now)
-      })
-    }
-    tick()
-    setInterval(tick, 30_000)
-  </script>
 </Np>
